@@ -8,7 +8,7 @@ const storage = multer.diskStorage({
     // crypto.randomBytes(16, function (err, raw) {
     //   if (err) return cb(err)
       cb(null, file.originalname)
-    })
+
   }
 })
 
