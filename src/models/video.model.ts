@@ -1,11 +1,27 @@
-import mongoose from "mongoose";
+import mongoose, {Schema , type AggregatePaginateModel, type Types} from "mongoose";
 import mongooseAggregatePaginate from "mongoose-aggregate-paginate-v2";
 
-const videoSchema = new mongoose.Schema(
+export interface IVideo {
+    owner: Types.ObjectId;
+    videoFile: string;
+    thumbnail: string;
+    title: string;
+    description: string;
+    duration: number;
+    views: number;
+    isPublished: boolean;
+    createdAt: Date;
+    updatedAt: Date;
+}
+type VideoModel = AggregatePaginateModel<IVideo>;
+
+
+const videoSchema = new Schema<IVideo, VideoModel>(
     {
         owner: {
             type: mongoose.Schema.Types.ObjectId,
             ref: "User",
+            required: true,
         },
         videoFile: {
             type: String,
@@ -41,4 +57,4 @@ const videoSchema = new mongoose.Schema(
 );
 
 videoSchema.plugin(mongooseAggregatePaginate)
-export const Video = mongoose.model("Video", videoSchema);
+export const Video = mongoose.model<IVideo, VideoModel>("Video", videoSchema);
